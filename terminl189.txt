@@ -1,0 +1,282 @@
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (main)
+$ git init
+Reinitialized existing Git repository in C:/Users/S6-19/Desktop/qa-189/.git/
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (main)
+$ git config --global user.name "akbarpour"
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (main)
+$
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (main)
+$ git config --global user.email "315682310+akbarpour2004@users.noreply.github.com"
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (main)
+$ echo "Examinee:Akbarpour, studentId:403644189, last digit:9" >README.md
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (main)
+$ git add README.md
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (main)
+$ git commit -m "first commit"
+[main (root-commit) 5443afc] first commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (main)
+$ git push origin main
+info: please complete authentication in your browser...
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 281 bytes | 281.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/akbarpour2004/qa-189.git
+ * [new branch]      main -> main
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (main)
+$ git checkout -b feature/189-tests
+Switched to a new branch 'feature/189-tests'
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ notepad parking.py
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ notepad test_parking.py
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ python -m pip install pytest
+Collecting pytest
+  Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+WARNING: Cache entry deserialization failed, entry ignored
+Collecting colorama>=0.4 (from pytest)
+  Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting iniconfig>=2 (from pytest)
+  Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Requirement already satisfied: packaging>=24 in C:\Users\S6-19\AppData\Local\Programs\Python\Python314\Lib\site-packages (from pytest) (26.2)
+Collecting pluggy<2,>=1.6 (from pytest)
+  Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+WARNING: Cache entry deserialization failed, entry ignored
+Collecting pygments>=2.15 (from pytest)
+  Downloading pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading pygments-2.21.1-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 1.3 MB/s  0:00:00        
+Installing collected packages: pygments, pluggy, iniconfig, colorama, pytest
+Successfully installed colorama-0.4.6 iniconfig-2.3.1 pluggy-1.7.0 pygments-2.21.1 pytest-9.2.0
+
+[notice] A new release of pip is available: 26.1.1 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ python -m pytest -v
+============================= test session starts =============================
+platform win32 -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\S6-19\AppData\Local\Programs\Python\Python314\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\S6-19\Desktop\qa-189
+collected 8 items
+
+test_parking.py::test_free_hours_189 PASSED                              [ 12%] 
+test_parking.py::test_paid_hours_189 FAILED                              [ 25%]
+test_parking.py::test_daily_cap_189 FAILED                               [ 37%] 
+test_parking.py::test_valid_code_189 FAILED                              [ 50%] 
+test_parking.py::test_invalid_short_code_189 PASSED                      [ 62%]
+test_parking.py::test_valid_long_code_189 FAILED                         [ 75%] 
+test_parking.py::test_invalid_long_code_189 PASSED                       [ 87%] 
+test_parking.py::test_space_code_189 PASSED                              [100%] 
+
+================================== FAILURES =================================== 
+_____________________________ test_paid_hours_189 _____________________________ 
+
+    def test_paid_hours_189():
+>       assert parking_fee(3) == RATE
+E       assert None == 9
+E        +  where None = parking_fee(3)
+
+test_parking.py:8: AssertionError
+_____________________________ test_daily_cap_189 ______________________________ 
+
+    def test_daily_cap_189():
+>       assert parking_fee(6) == RATE * 4
+E       assert None == (9 * 4)
+E        +  where None = parking_fee(6)
+
+test_parking.py:12: AssertionError
+_____________________________ test_valid_code_189 _____________________________ 
+
+    def test_valid_code_189():
+>       assert is_valid_code("ABCDEFGHI") == True
+E       AssertionError: assert False == True
+E        +  where False = is_valid_code('ABCDEFGHI')
+
+test_parking.py:22: AssertionError
+__________________________ test_valid_long_code_189 ___________________________ 
+
+    def test_valid_long_code_189():
+>       assert is_valid_code("ABCDEFGHIJKLM") == True
+E       AssertionError: assert False == True
+E        +  where False = is_valid_code('ABCDEFGHIJKLM')
+
+test_parking.py:28: AssertionError
+=========================== short test summary info =========================== 
+FAILED test_parking.py::test_paid_hours_189 - assert None == 9
+FAILED test_parking.py::test_daily_cap_189 - assert None == (9 * 4)
+FAILED test_parking.py::test_valid_code_189 - AssertionError: assert False == True
+FAILED test_parking.py::test_valid_long_code_189 - AssertionError: assert False 
+== True
+========================= 4 failed, 4 passed in 0.22s ========================= 
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git add .
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git commit -m "addd parking tests"
+[feature/189-tests 06df53d] addd parking tests
+ 4 files changed, 54 insertions(+)
+ create mode 100644 __pycache__/parking.cpython-314.pyc
+ create mode 100644 __pycache__/test_parking.cpython-314-pytest-9.2.0.pyc       
+ create mode 100644 parking.py
+ create mode 100644 test_parking.py
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git push-u origin feature/189-tests
+git: 'push-u' is not a git command. See 'git --help'.
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git status
+On branch feature/189-tests
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   parking.py
+        modified:   test_parking.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git add .
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git ststus
+git: 'ststus' is not a git command. See 'git --help'.
+
+The most similar command is
+        status
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git status
+On branch feature/189-tests
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   parking.py
+        modified:   test_parking.py
+
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git commit -m "done all tasks about parking
+> :wq
+> 
+> 
+> ""
+> ^C
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ ^C
+
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git commit -m "done all tasks about parking"
+[feature/189-tests e14ca22] done all tasks about parking
+ 2 files changed, 16 insertions(+), 17 deletions(-)     
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git push-u origin feature/189-tests
+git: 'push-u' is not a git command. See 'git --help'.
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git merg feature/189-tests
+git: 'merg' is not a git command. See 'git --help'.
+
+The most similar commands are
+        merge
+        grep
+        mktree
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git merge feature/189-tests
+Already up to date.
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git push-u origin feature/189-tests
+git: 'push-u' is not a git command. See 'git --help'.
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git branch -a
+* feature/189-tests
+  main
+  remotes/origin/main
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git push origin main
+Everything up-to-date
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git merge feature/189-tests
+Already up to date.
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (feature/189-tests)
+$ git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (main)
+$ git merge feature/189-tests
+Updating 5443afc..e14ca22
+Fast-forward
+ __pycache__/parking.cpython-314.pyc                | Bin 0 -> 773 bytes
+ .../test_parking.cpython-314-pytest-9.2.0.pyc      | Bin 0 -> 12024 bytes      
+ parking.py                                         |  20 +++++++++++++
+ test_parking.py                                    |  33 +++++++++++++++++++++ 
+ 4 files changed, 53 insertions(+)
+ create mode 100644 __pycache__/parking.cpython-314.pyc
+ create mode 100644 __pycache__/test_parking.cpython-314-pytest-9.2.0.pyc       
+ create mode 100644 parking.py
+ create mode 100644 test_parking.py
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (main)
+$ git push origin main
+Enumerating objects: 12, done.
+Counting objects: 100% (12/12), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (11/11), done.
+Writing objects: 100% (11/11), 3.73 KiB | 1.24 MiB/s, done.
+Total 11 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (3/3), done.
+To https://github.com/akbarpour2004/qa-189.git
+   5443afc..e14ca22  main -> main
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (main)
+$ git push -u origin --all
+Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+remote:
+remote: Create a pull request for 'feature/189-tests' on GitHub by visiting:    
+remote:      https://github.com/akbarpour2004/qa-189/pull/new/feature/189-tests 
+remote:
+To https://github.com/akbarpour2004/qa-189.git
+ * [new branch]      feature/189-tests -> feature/189-tests
+branch 'main' set up to track 'origin/main'.
+branch 'feature/189-tests' set up to track 'origin/feature/189-tests'.
+
+S6-19@SITE6-19 UCRT64 ~/Desktop/qa-189 (main)
+$
