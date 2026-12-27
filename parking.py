@@ -17,3 +17,4 @@ def is_valid_code(code):
     if"" in code:
         return False
     return True
+
